@@ -37,6 +37,15 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private Role role = Role.STUDENT;
 
+    @Column(name = "profile_picture", nullable = true)
+    private String profilePicture;
+
+    @Column(nullable = true)
+    private String phone;
+
+    @Column(nullable = true)
+    private String bio;
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority("ROLE_" + role.name()));
