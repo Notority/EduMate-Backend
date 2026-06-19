@@ -10,6 +10,10 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class TeacherProfileRequest {
+    private String firstName;
+    private String lastName;
+    private String email;
+    private String phone;
     private String subjects;
     private Integer experienceYears;
     private String education;
