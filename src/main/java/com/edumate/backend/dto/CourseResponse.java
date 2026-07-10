@@ -17,6 +17,9 @@ public class CourseResponse {
     private String color;
     private String category;
     private Boolean published;
+    private Boolean isPrivate;
+    private Double price;
+    private Boolean approvalRequired;
     private Long teacherId;
     private String teacherName;
     private Integer totalModules;

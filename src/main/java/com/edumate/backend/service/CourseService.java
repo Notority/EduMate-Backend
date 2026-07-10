@@ -20,12 +20,12 @@ public class CourseService {
     private final CourseMapper courseMapper;
 
     public CourseResponse getCourseById(Long id) {
-        Course course = courseRepository.findById(id).orElseThrow();
+        Course course = courseRepository.findByIdWithTeacher(id).orElseThrow();
         return courseMapper.toResponse(course);
     }
 
     public List<CourseResponse> getAllCourses() {
-        return courseRepository.findAll().stream()
+        return courseRepository.findAllWithTeacher().stream()
                 .map(courseMapper::toResponse)
                 .collect(Collectors.toList());
     }
@@ -37,7 +37,12 @@ public class CourseService {
     }
 
     public List<CourseResponse> searchCourses(String search, String category, Boolean published) {
-        return courseRepository.searchCourses(search, category, published).stream()
+        if (search != null && !search.isEmpty()) {
+            return courseRepository.searchFiltered(search, category, published).stream()
+                    .map(courseMapper::toResponse)
+                    .collect(Collectors.toList());
+        }
+        return courseRepository.findFiltered(category, published).stream()
                 .map(courseMapper::toResponse)
                 .collect(Collectors.toList());
     }
@@ -56,6 +61,9 @@ public class CourseService {
                 .teacher(teacher)
                 .totalModules(request.getTotalModules() != null ? request.getTotalModules() : 10)
                 .published(false)
+                .isPrivate(request.getIsPrivate() != null ? request.getIsPrivate() : false)
+                .price(request.getPrice())
+                .approvalRequired(request.getApprovalRequired() != null ? request.getApprovalRequired() : true)
                 .build();
 
         course = courseRepository.save(course);
@@ -64,7 +72,7 @@ public class CourseService {
 
     @Transactional
     public CourseResponse updateCourse(Long id, UpdateCourseRequest request, User currentUser) {
-        Course course = courseRepository.findById(id).orElseThrow();
+        Course course = courseRepository.findByIdWithTeacher(id).orElseThrow();
         validatePermission(course, currentUser);
 
         if (request.getTitle() != null) course.setTitle(request.getTitle());
@@ -73,6 +81,9 @@ public class CourseService {
         if (request.getCategory() != null) course.setCategory(request.getCategory());
         if (request.getPublished() != null) course.setPublished(request.getPublished());
         if (request.getTotalModules() != null) course.setTotalModules(request.getTotalModules());
+        if (request.getIsPrivate() != null) course.setIsPrivate(request.getIsPrivate());
+        if (request.getPrice() != null) course.setPrice(request.getPrice());
+        if (request.getApprovalRequired() != null) course.setApprovalRequired(request.getApprovalRequired());
 
         if (currentUser.getRole() == Role.ADMIN && request.getTeacherId() != null) {
             User newTeacher = userRepository.findById(request.getTeacherId()).orElseThrow(() -> new RuntimeException("Teacher not found"));
@@ -86,14 +97,14 @@ public class CourseService {
 
     @Transactional
     public void deleteCourse(Long id, User currentUser) {
-        Course course = courseRepository.findById(id).orElseThrow();
+        Course course = courseRepository.findByIdWithTeacher(id).orElseThrow();
         validatePermission(course, currentUser);
         courseRepository.delete(course);
     }
 
     @Transactional
     public CourseResponse togglePublish(Long id, User currentUser) {
-        Course course = courseRepository.findById(id).orElseThrow();
+        Course course = courseRepository.findByIdWithTeacher(id).orElseThrow();
         validatePermission(course, currentUser);
         course.setPublished(!course.getPublished());
         course.setUpdatedAt(LocalDateTime.now());

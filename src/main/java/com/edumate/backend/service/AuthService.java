@@ -82,7 +82,9 @@ public class AuthService {
             accessToken, refreshToken, user.getId(),
             user.getFirstName(), user.getLastName(),
             user.getEmail(), user.getRole(),
-            user.getProfilePicture()
+            user.getProfilePicture(),
+            user.getXpPoints() != null ? user.getXpPoints() : 0,
+            user.getLevel() != null ? user.getLevel() : 1
         );
     }
 }

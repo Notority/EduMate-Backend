@@ -14,7 +14,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/courses")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*")
 public class CourseController {
     private final CourseService courseService;
     private final UserRepository userRepository;
@@ -25,10 +24,7 @@ public class CourseController {
             @RequestParam(required = false) String category,
             @RequestParam(required = false) Boolean published
     ) {
-        if (search != null || category != null || published != null) {
-            return ResponseEntity.ok(courseService.searchCourses(search, category, published));
-        }
-        return ResponseEntity.ok(courseService.getAllCourses());
+        return ResponseEntity.ok(courseService.searchCourses(search, category, published));
     }
 
     @GetMapping("/my-courses")

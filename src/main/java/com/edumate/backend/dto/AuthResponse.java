@@ -15,4 +15,6 @@ public class AuthResponse {
     private String email;
     private Role role;
     private String profilePicture;
+    private Integer xpPoints;
+    private Integer level;
 }

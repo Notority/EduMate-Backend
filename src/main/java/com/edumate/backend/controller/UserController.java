@@ -36,7 +36,9 @@ public class UserController {
             "lastName", user.getLastName(),
             "email", user.getEmail(),
             "role", user.getRole(),
-            "profilePicture", user.getProfilePicture() == null ? "" : user.getProfilePicture()
+            "profilePicture", user.getProfilePicture() == null ? "" : user.getProfilePicture(),
+            "xpPoints", user.getXpPoints() != null ? user.getXpPoints() : 0,
+            "level", user.getLevel() != null ? user.getLevel() : 1
         ));
     }
 

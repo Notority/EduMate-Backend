@@ -9,6 +9,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.List;
 
+import static java.util.Objects.requireNonNullElse;
+
 @Entity
 @Table(name = "users")
 @Getter
@@ -45,6 +47,18 @@ public class User implements UserDetails {
 
     @Column(nullable = true)
     private String bio;
+
+    @Column(nullable = true)
+    private Integer xpPoints = 0;
+
+    @Column(nullable = true)
+    private Integer level = 1;
+
+    @PostLoad
+    private void initDefaults() {
+        this.xpPoints = requireNonNullElse(this.xpPoints, 0);
+        this.level = requireNonNullElse(this.level, 1);
+    }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

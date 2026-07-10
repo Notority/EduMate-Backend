@@ -15,4 +15,9 @@ public class LearningProgressResponse {
     private Double averageScore;
     private Integer totalModulesCompleted;
     private Integer totalModulesAvailable;
+    private Long totalStudyTimeMinutes;
+    private Integer completedCourses;
+    private Integer currentStreak;
+    private Integer quizzesByCourse;
 }
+
