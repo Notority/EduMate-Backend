@@ -31,4 +31,8 @@ public class Enrollment {
     @Column(name = "modules_completed", nullable = false)
     @Builder.Default
     private Integer modulesCompleted = 0;
+
+    @Column(name = "syllabus_completed", nullable = true)
+    @Builder.Default
+    private Boolean syllabusCompleted = false;
 }

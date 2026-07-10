@@ -32,6 +32,17 @@ public class Course {
     @Builder.Default
     private Boolean published = false;
 
+    @Column(name = "is_private", nullable = false)
+    @Builder.Default
+    private Boolean isPrivate = false;
+
+    @Column(nullable = true)
+    private Double price;
+
+    @Column(name = "approval_required", nullable = false)
+    @Builder.Default
+    private Boolean approvalRequired = true;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "teacher_id", nullable = false)
     private User teacher;

@@ -16,4 +16,6 @@ public class EnrollmentResponse {
     private LocalDateTime enrolledAt;
     private Integer modulesCompleted;
     private Integer totalModules;
+    private Long materialsCompleted;
+    private Long totalMaterials;
 }

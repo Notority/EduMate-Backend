@@ -14,6 +14,9 @@ public class CreateCourseRequest {
     private String description;
     private String color;
     private String category;
+    private Boolean isPrivate;
+    private Double price;
+    private Boolean approvalRequired;
     private Long teacherId;
     private Integer totalModules;
 }
